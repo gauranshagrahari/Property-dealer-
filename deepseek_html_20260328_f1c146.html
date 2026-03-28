@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ShreeRam Properties | Apna Sapno Ka Ghar - India's Trusted Real Estate</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefcf8;
+      color: #1E2A3A;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    :root {
+      --gold: #C5A028;
+      --gold-dark: #9e7e1f;
+      --dark-blue: #0B2B40;
+      --light-bg: #f9f7f3;
+      --shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+      --transition: all 0.3s ease;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    }
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--dark-blue);
+    }
+    .logo span {
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1e2f3c;
+      transition: 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold);
+    }
+    .menu-icon {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      color: var(--dark-blue);
+      position: relative;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 4px;
+      background: var(--gold);
+      margin: 0.6rem auto 0;
+      border-radius: 4px;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #1E2A3A;
+      padding: 0.9rem 2rem;
+      border: none;
+      font-weight: 700;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-gold:hover {
+      background: var(--gold-dark);
+      transform: translateY(-3px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--dark-blue);
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      background: var(--gold);
+      color: white;
+    }
+
+    .hero {
+      position: relative;
+      height: 90vh;
+      min-height: 620px;
+      background: linear-gradient(135deg, #0B2B40 0%, #1a4a66 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero-bg-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: subtleZoom 20s infinite alternate ease-in-out;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      padding: 1rem;
+      color: white;
+    }
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+    .search-bar {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      padding: 1rem;
+      border-radius: 60px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      margin-top: 1.2rem;
+    }
+    .search-bar input, .search-bar select {
+      padding: 0.9rem 1.2rem;
+      border-radius: 40px;
+      border: none;
+      font-size: 1rem;
+      min-width: 180px;
+      background: white;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    @keyframes subtleZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.03); }
+    }
+
+    .grid-3, .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .property-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: 0.3s;
+    }
+    .property-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 40px -20px rgba(0,0,0,0.2);
+    }
+    .card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: 0.4s;
+      background: #e2e8f0;
+    }
+    .card-body {
+      padding: 1.2rem;
+    }
+    .price {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .badge-limited {
+      background: #e53e3e;
+      color: white;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      display: inline-block;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      background: var(--dark-blue);
+      color: white;
+      padding: 2.5rem 1rem;
+      margin: 2rem 0;
+      border-radius: 40px;
+      text-align: center;
+    }
+    .stat-item h3 {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .faq-item {
+      background: white;
+      margin-bottom: 1rem;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .faq-question {
+      padding: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+    }
+    .faq-answer {
+      padding: 0 1.2rem 1.2rem;
+      display: none;
+      color: #4a5568;
+    }
+
+    .float-wa, .float-call {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #25D366;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.8rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+      z-index: 999;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+    .float-call {
+      background: #0077b5;
+      bottom: 100px;
+      right: 24px;
+    }
+    .float-wa:hover, .float-call:hover {
+      transform: scale(1.08);
+    }
+
+    footer {
+      background: #0B2B40;
+      color: #ddd;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+
+    @media (max-width: 850px) {
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem 0;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .menu-icon {
+        display: block;
+      }
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .search-bar {
+        border-radius: 24px;
+        background: rgba(0,0,0,0.6);
+      }
+    }
+    .gallery-slider {
+      position: relative;
+      max-width: 800px;
+      margin: auto;
+      overflow: hidden;
+      border-radius: 28px;
+    }
+    .slider-container img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      background: #cbd5e0;
+    }
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      font-size: 2rem;
+      padding: 0.2rem 1rem;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+    iframe, .map-embed iframe {
+      width: 100%;
+      border-radius: 24px;
+    }
+    .emi-calc {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 32px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border-radius: 40px;
+      border: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sticky Navbar -->
+<div class="navbar">
+  <div class="logo">Shree<span>Ram</span> Properties</div>
+  <div class="menu-icon" id="menuIcon"><i class="fas fa-bars"></i></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#">Home</a></li>
+    <li><a href="#featured">Properties</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:+917897464377"><i class="fas fa-phone-alt"></i> +91 78974 64377</a></li>
+  </ul>
+</div>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <img class="hero-bg-img" id="heroImage" alt="Luxury Indian Property" 
+       src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80"
+       onerror="this.onerror=null; this.src='https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=1600';">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Apna Sapno Ka Ghar Aaj Hi Dhoondiye</h1>
+    <p>Flats | Villas | Plots | Commercial — Luxury Redefined in India</p>
+    <div class="search-bar">
+      <input type="text" placeholder="📍 Location: Mumbai, Pune, Delhi...">
+      <select><option>Budget: ₹30L - ₹1Cr</option><option>₹1Cr - ₹3Cr</option></select>
+      <select><option>Property Type</option><option>Flats</option><option>Villas</option><option>Plots</option></select>
+    </div>
+    <div class="hero-buttons">
+      <button class="btn-gold" id="searchPropBtn"><i class="fas fa-search"></i> Search Properties</button>
+      <button class="btn-outline" id="heroWhatsappBtn"><i class="fab fa-whatsapp"></i> WhatsApp Inquiry</button>
+    </div>
+  </div>
+</section>
+
+<!-- Trust + urgency stats -->
+<div class="container stats-row">
+  <div class="stat-item"><h3>100+</h3><p>Properties Sold</p><i class="fas fa-home"></i></div>
+  <div class="stat-item"><h3>500+</h3><p>Trusted Families</p><i class="fas fa-users"></i></div>
+  <div class="stat-item"><h3>⭐ Best Deals</h3><p>in City</p><i class="fas fa-trophy"></i></div>
+  <div class="stat-item"><h3>🔥 Limited Units</h3><p>Available Now</p><i class="fas fa-fire"></i></div>
+</div>
+
+<!-- Property Search Filters UI -->
+<div class="container" style="margin-bottom: -2rem;">
+  <div style="background: #fff; padding: 1.8rem; border-radius: 48px; box-shadow: var(--shadow);">
+    <h3 style="margin-bottom: 1rem;"><i class="fas fa-sliders-h"></i> Advanced Filters</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+      <select><option>BHK: 1RK</option><option>1 BHK</option><option>2 BHK</option><option>3+ BHK</option></select>
+      <select><option>Furnishing: Any</option><option>Fully Furnished</option><option>Semi</option></select>
+      <select><option>Possession: Ready to Move</option><option>Under Construction</option></select>
+      <button class="btn-gold" id="filterApplyBtn">Apply Filter</button>
+    </div>
+  </div>
+</div>
+
+<!-- Featured Properties -->
+<section id="featured">
+  <div class="container">
+    <div class="section-title">🔥 Featured Properties</div>
+    <div class="grid-3" id="featuredGrid"></div>
+  </div>
+</section>
+
+<!-- Property Categories -->
+<section>
+  <div class="container">
+    <div class="section-title">🏘️ Property Categories</div>
+    <div class="grid-3" id="categoriesGrid"></div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section style="background: var(--light-bg);">
+  <div class="container"><div class="section-title">Why Choose Us?</div><div class="grid-3"><div><i class="fas fa-hand-holding-usd fa-2x" style="color:var(--gold)"></i><h3>Best Price Guarantee</h3><p>No brokerage extra</p></div><div><i class="fas fa-file-signature fa-2x"></i><h3>Paperwork Assist</h3><p>Legal & registration support</p></div><div><i class="fas fa-key fa-2x"></i><h3>Instant Site Visit</h3><p>Free site tour with expert</p></div></div></div>
+</section>
+
+<!-- Testimonials -->
+<section><div class="container"><div class="section-title">🙏 Happy Families</div><div class="grid-3" id="testimonialsGrid"></div></div></section>
+
+<!-- Agent Profiles -->
+<section><div class="container"><div class="section-title">🤝 Expert Agents</div><div class="grid-3" id="agentsGrid"></div></div></section>
+
+<!-- Property Gallery Slider -->
+<section><div class="container"><div class="section-title">📸 Property Gallery</div><div class="gallery-slider"><div class="slider-container"><img id="sliderImg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" alt="gallery" onerror="this.src='https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=800'"></div><button class="slider-btn prev" id="prevSlide">❮</button><button class="slider-btn next" id="nextSlide">❯</button></div></div></section>
+
+<!-- Video Walkthrough -->
+<section><div class="container"><div class="section-title">🎥 Video Walkthrough</div><div style="position:relative; padding-bottom: 56.25%; height:0; overflow:hidden; border-radius:32px;"><iframe style="position:absolute; top:0; left:0; width:100%; height:100%;" src="https://www.youtube.com/embed/YdqT6FKRwWg?si=premiumtour" title="Luxury Property Tour" frameborder="0" allowfullscreen></iframe></div></div></section>
+
+<!-- Investment Benefits -->
+<section><div class="container"><div class="section-title">💰 Investment Benefits</div><div class="grid-3"><div><i class="fas fa-chart-line fa-2x"></i><h3>High Appreciation</h3><p>15-20% YoY growth in metro cities</p></div><div><i class="fas fa-percent fa-2x"></i><h3>Tax Benefits</h3><p>Save upto ₹2L under 80C & home loan</p></div><div><i class="fas fa-rupee-sign fa-2x"></i><h3>Rental Yield 4-6%</h3><p>Passive income guaranteed</p></div></div></div></section>
+
+<!-- EMI Calculator UI -->
+<section><div class="container"><div class="section-title">🧮 EMI Calculator</div><div class="emi-calc"><input type="number" id="loanAmount" placeholder="Loan Amount (₹)" value="5000000"><input type="number" id="interestRate" placeholder="Annual Interest (%)" value="8.5"><input type="number" id="loanTenure" placeholder="Tenure (Years)" value="20"><button class="btn-gold" id="calcEmiBtn">Calculate EMI</button><h3 id="emiResult" style="margin-top:1rem; text-align:center;">EMI: ₹0 / month</h3></div></div></section>
+
+<!-- Area Highlights -->
+<section><div class="container"><div class="section-title">📍 Location Highlights</div><div class="grid-3"><div><i class="fas fa-train"></i> <strong>Andheri West</strong> - 2 mins Metro</div><div><i class="fas fa-school"></i> <strong>Powai</strong> - Top Schools & IT Hubs</div><div><i class="fas fa-tree"></i> <strong>Lonavala</strong> - Luxury Weekend Villas</div></div></div></section>
+
+<!-- Ongoing Projects & Completed Projects -->
+<section id="projects"><div class="container"><div class="section-title">🏗️ Ongoing Projects</div><div class="grid-3" id="ongoingProjects"></div><div class="section-title" style="margin-top:2rem;">✅ Completed Projects</div><div class="grid-3" id="completedProjects"></div></div></section>
+
+<!-- FAQ Accordion -->
+<section><div class="container"><div class="section-title">❓ FAQs</div><div class="faq-item"><div class="faq-question">Is there any registration charges? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes, we assist with transparent stamp duty and registration as per govt norms.</div></div><div class="faq-item"><div class="faq-question">Can NRIs invest in these properties? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Absolutely! RBI guidelines followed, we support NRI buyers.</div></div><div class="faq-item"><div class="faq-question">Do you offer home loan assistance? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Yes, tie-up with SBI, HDFC, ICICI for quick approvals.</div></div></div></section>
+
+<!-- Blog Tips -->
+<section><div class="container"><div class="section-title">📖 Real Estate Tips</div><div class="grid-3"><div class="property-card"><div class="card-body"><i class="fas fa-chart-simple"></i><h3>5 Tips to choose right location</h3><p>Connectivity, social infra, future growth.</p></div></div><div class="property-card"><div class="card-body"><i class="fas fa-file-invoice-dollar"></i><h3>Home Loan eligibility hacks</h3><p>Improve CIBIL score & stable income.</p></div></div><div class="property-card"><div class="card-body"><i class="fas fa-building"></i><h3>Under-construction vs Ready-to-move</h3><p>Tax benefits vs immediate possession.</p></div></div></div></div></section>
+
+<!-- Inquiry Form -->
+<section id="contact"><div class="container"><div class="section-title">📞 Get a Free Consultation</div><form id="leadForm" style="max-width:600px; margin:auto; background:white; padding:2rem; border-radius:32px;"><input type="text" placeholder="Full Name" required id="leadName"><input type="tel" placeholder="Mobile Number" required id="leadPhone"><input type="email" placeholder="Email"><select><option>Buying a Home</option><option>Investment</option><option>Rental</option></select><button type="submit" class="btn-gold">Submit → Get Callback</button></form></div></section>
+
+<!-- Map Embed -->
+<section><div class="container"><div class="section-title">📍 Office Location</div><div class="map-embed"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.291242534771!2d72.827855!3d19.0760!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c9f7f0f5f16b%3A0x3baf3f6f5f4e3e3!2sBandra%20West%2C%20Mumbai!5e0!3m2!1sen!2sin!4v1650000000000" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe></div></div></section>
+
+<!-- CTA Banner -->
+<section style="background: var(--dark-blue); color:white; text-align:center;"><div class="container"><h2>Ready to own your dream home?</h2><button id="ctaWhatsappBtn" class="btn-gold" style="margin-top:1rem;"><i class="fab fa-whatsapp"></i> Chat on WhatsApp Now</button></div></section>
+
+<footer><p>© 2025 ShreeRam Properties — India's Trusted Real Estate Partner | All Rights Reserved</p><div><i class="fab fa-instagram"></i> <i class="fab fa-facebook"></i> <i class="fab fa-youtube"></i></div></footer>
+
+<!-- Floating Buttons with updated number -->
+<a href="https://wa.me/917897464377?text=Hi%20I%20want%20to%20inquire%20about%20properties%20in%20India" target="_blank" class="float-wa"><i class="fab fa-whatsapp"></i></a>
+<a href="tel:+917897464377" class="float-call"><i class="fas fa-phone-alt"></i></a>
+
+<script>
+  const PHONE_NUMBER = '917897464377';
+  const WHATSAPP_LINK = `https://wa.me/${PHONE_NUMBER}?text=`;
+  
+  function createImg(src, alt, className) {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = alt;
+    img.className = className;
+    img.onerror = function() {
+      this.onerror = null;
+      this.src = 'https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=600';
+    };
+    return img;
+  }
+
+  // Featured properties with reliable images
+  const featured = [
+    {img: 'https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=600', price: '₹1.2 Cr', loc: 'Andheri East, Mumbai', beds: '3 BHK', limited: true},
+    {img: 'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600', price: '₹2.8 Cr', loc: 'Pune, Baner', beds: '4 BHK Villa', limited: true},
+    {img: 'https://images.pexels.com/photos/2587054/pexels-photo-2587054.jpeg?auto=compress&cs=tinysrgb&w=600', price: '₹85 Lakhs', loc: 'Noida Sector 150', beds: '2 BHK', limited: false}
+  ];
+  
+  function loadFeatured() {
+    const container = document.getElementById('featuredGrid');
+    container.innerHTML = '';
+    featured.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'property-card';
+      const img = createImg(p.img, p.loc, 'card-img');
+      card.appendChild(img);
+      const body = document.createElement('div');
+      body.className = 'card-body';
+      body.innerHTML = `<div class="price">${p.price}</div><p>📍 ${p.loc}</p><p>${p.beds}</p>${p.limited ? '<span class="badge-limited">Limited Units Available</span>' : ''}<button class="btn-outline whatsapp-property" style="margin-top:0.5rem; padding:0.4rem 1rem;"><i class="fab fa-whatsapp"></i> Enquire</button>`;
+      card.appendChild(body);
+      container.appendChild(card);
+    });
+    document.querySelectorAll('.whatsapp-property').forEach(btn => btn.addEventListener('click', () => window.open(`${WHATSAPP_LINK}Interested%20in%20this%20property%20from%20ShreeRam`, '_blank')));
+  }
+
+  // Categories with reliable images
+  const categories = [
+    {img: 'https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=600', title: 'Luxury Flats', desc: '2/3/4 BHK in prime locations', badge: 'Limited units'},
+    {img: 'https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=600', title: 'Private Villas', desc: 'Gated community, pool & garden', badge: 'Exclusive deals'},
+    {img: 'https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=600', title: 'Residential Plots', desc: 'Prime location, easy loans', badge: 'Fast selling'}
+  ];
+  
+  function loadCategories() {
+    const container = document.getElementById('categoriesGrid');
+    container.innerHTML = '';
+    categories.forEach(c => {
+      const card = document.createElement('div');
+      card.className = 'property-card';
+      const img = createImg(c.img, c.title, 'card-img');
+      card.appendChild(img);
+      card.innerHTML += `<div class="card-body"><h3>${c.title}</h3><p>${c.desc}</p><span class="badge-limited">${c.badge}</span></div>`;
+      container.appendChild(card);
+    });
+  }
+
+  // Testimonials
+  const testimonials = [
+    {img: 'https://images.pexels.com/photos/2380794/pexels-photo-2380794.jpeg?auto=compress&cs=tinysrgb&w=400', name: 'Sharma Family', text: '"ShreeRam helped us buy dream flat in Pune, smooth process!"'},
+    {img: 'https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=400', name: 'Rajesh K.', text: '"Got villa under budget with premium interiors. Highly trusted."'},
+    {img: 'https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=400', name: 'Meera Nair', text: '"Excellent service, EMI support & legal help. 10/10"'}
+  ];
+  
+  function loadTestimonials() {
+    const container = document.getElementById('testimonialsGrid');
+    container.innerHTML = '';
+    testimonials.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'property-card';
+      const img = createImg(t.img, t.name, 'card-img');
+      card.appendChild(img);
+      card.innerHTML += `<div class="card-body"><i class="fas fa-star" style="color:gold"></i><i class="fas fa-star" style="color:gold"></i><i class="fas fa-star" style="color:gold"></i><i class="fas fa-star" style="color:gold"></i><i class="fas fa-star"></i><p>${t.text}</p><h4>- ${t.name}</h4></div>`;
+      container.appendChild(card);
+    });
+  }
+
+  // Agents
+  const agents = [
+    {img: 'https://images.pexels.com/photos/3777943/pexels-photo-3777943.jpeg?auto=compress&cs=tinysrgb&w=400', name: 'Ramesh Gupta', exp: '10+ years experience | 200+ deals', contact: '+91 78974 64377'},
+    {img: 'https://images.pexels.com/photos/3768911/pexels-photo-3768911.jpeg?auto=compress&cs=tinysrgb&w=400', name: 'Priya Mehta', exp: 'Luxury & commercial expert', contact: '+91 78974 64378'},
+    {img: 'https://images.pexels.com/photos/3771106/pexels-photo-3771106.jpeg?auto=compress&cs=tinysrgb&w=400', name: 'Amit Singh', exp: 'Plot & land specialist', contact: '+91 78974 64379'}
+  ];
+  
+  function loadAgents() {
+    const container = document.getElementById('agentsGrid');
+    container.innerHTML = '';
+    agents.forEach(a => {
+      const card = document.createElement('div');
+      card.className = 'property-card';
+      const img = createImg(a.img, a.name, 'card-img');
+      card.appendChild(img);
+      card.innerHTML += `<div class="card-body"><h3>${a.name}</h3><p>${a.exp}</p><i class="fab fa-whatsapp"></i> ${a.contact}</div>`;
+      container.appendChild(card);
+    });
+  }
+
+  // Projects with reliable images
+  const ongoing = [
+    {img: 'https://images.pexels.com/photos/1732414/pexels-photo-1732414.jpeg?auto=compress&cs=tinysrgb&w=600', title: 'Palm Grove Residency', desc: 'Possession Dec 2025, 2/3 BHK, starting ₹75L'},
+    {img: 'https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=600', title: 'Lotus Esplanade', desc: 'Luxury penthouses, 80% sold', badge: 'Hurry!'}
+  ];
+  const completed = [
+    {img: 'https://images.pexels.com/photos/280221/pexels-photo-280221.jpeg?auto=compress&cs=tinysrgb&w=600', title: 'ShreeRam City Ville', desc: 'Possession 2023, 500+ families living'},
+    {img: 'https://images.pexels.com/photos/439416/pexels-photo-439416.jpeg?auto=compress&cs=tinysrgb&w=600', title: 'Royal Orchid Towers', desc: 'Sold out, premium community'}
+  ];
+  
+  function loadProjects() {
+    const ongoingContainer = document.getElementById('ongoingProjects');
+    const completedContainer = document.getElementById('completedProjects');
+    ongoingContainer.innerHTML = '';
+    completedContainer.innerHTML = '';
+    ongoing.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'property-card';
+      const img = createImg(p.img, p.title, 'card-img');
+      card.appendChild(img);
+      card.innerHTML += `<div class="card-body"><h3>${p.title}</h3><p>${p.desc}</p>${p.badge ? '<span class="badge-limited">'+p.badge+'</span>' : ''}</div>`;
+      ongoingContainer.appendChild(card);
+    });
+    completed.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'property-card';
+      const img = createImg(p.img, p.title, 'card-img');
+      card.appendChild(img);
+      card.innerHTML += `<div class="card-body"><h3>${p.title}</h3><p>${p.desc}</p></div>`;
+      completedContainer.appendChild(card);
+    });
+  }
+
+  // Gallery Slider
+  const galleryImgs = [
+    'https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/1643383/pexels-photo-1643383.jpeg?auto=compress&cs=tinysrgb&w=800',
+    'https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?auto=compress&cs=tinysrgb&w=800'
+  ];
+  let slideIndex = 0;
+  const sliderImg = document.getElementById('sliderImg');
+  function updateSlider() {
+    sliderImg.src = galleryImgs[slideIndex];
+    sliderImg.onerror = function() { this.src = 'https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=800'; };
+  }
+  document.getElementById('prevSlide')?.addEventListener('click', () => { slideIndex = (slideIndex - 1 + galleryImgs.length) % galleryImgs.length; updateSlider(); });
+  document.getElementById('nextSlide')?.addEventListener('click', () => { slideIndex = (slideIndex + 1) % galleryImgs.length; updateSlider(); });
+  updateSlider();
+
+  // EMI Calculator
+  document.getElementById('calcEmiBtn')?.addEventListener('click', () => {
+    let P = parseFloat(document.getElementById('loanAmount').value);
+    let rate = parseFloat(document.getElementById('interestRate').value) / 12 / 100;
+    let months = parseFloat(document.getElementById('loanTenure').value) * 12;
+    if (isNaN(P) || isNaN(rate) || isNaN(months)) return;
+    let emi = (P * rate * Math.pow(1+rate, months)) / (Math.pow(1+rate, months)-1);
+    document.getElementById('emiResult').innerHTML = `EMI: ₹${emi.toFixed(0)} / month`;
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const ans = q.nextElementSibling;
+      ans.style.display = ans.style.display === 'block' ? 'none' : 'block';
+    });
+  });
+
+  // Lead form submission with updated number
+  document.getElementById('leadForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('leadName').value;
+    const phone = document.getElementById('leadPhone').value;
+    alert(`Thank you ${name}! We'll contact you shortly on ${phone}.`);
+    window.open(`${WHATSAPP_LINK}Hi%20I%20filled%20the%20inquiry%20form%20-%20${name}%20Phone%3A%20${phone}`, '_blank');
+  });
+
+  // Buttons with updated number
+  document.getElementById('heroWhatsappBtn')?.addEventListener('click', () => window.open(`${WHATSAPP_LINK}Hello%20I%20am%20interested%20in%20property%20search%20from%20your%20site`, '_blank'));
+  document.getElementById('ctaWhatsappBtn')?.addEventListener('click', () => window.open(`${WHATSAPP_LINK}I%20want%20to%20buy%20a%20home%20in%20India`, '_blank'));
+  document.getElementById('searchPropBtn')?.addEventListener('click', () => alert('Explore 200+ premium properties across Mumbai, Pune, Delhi NCR. Our expert will call you soon!'));
+  document.getElementById('filterApplyBtn')?.addEventListener('click', () => alert('Filter applied! Showing relevant properties. Contact us for full list.'));
+  
+  // Mobile menu
+  const menuIcon = document.getElementById('menuIcon');
+  const navLinksEl = document.getElementById('navLinks');
+  menuIcon.addEventListener('click', () => navLinksEl.classList.toggle('active'));
+  
+  // Initialize all sections
+  loadFeatured();
+  loadCategories();
+  loadTestimonials();
+  loadAgents();
+  loadProjects();
+  
+  // Hero image backup
+  const heroImg = document.getElementById('heroImage');
+  if(heroImg) heroImg.onerror = function() { this.onerror=null; this.src='https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=1600'; };
+</script>
+</body>
+</html>
